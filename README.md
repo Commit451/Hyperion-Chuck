@@ -1,7 +1,7 @@
 # Hyperion-Chuck
 [Hyperion](https://github.com/willowtreeapps/Hyperion-Android) Plugin for [Chuck](https://github.com/jgilfelt/chuck)
 
-[![Build Status](https://travis-ci.org/Commit451/Hyperion-Chuck.svg?branch=master)](https://travis-ci.org/Commit451/Hyperion-Chuck) [![](https://jitpack.io/v/Commit451/Hyperion-Chuck.svg)](https://jitpack.io/#Commit451/Hyperion-Chuck)
+[![CI](https://github.com/Commit451/Hyperion-Chuck/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Commit451/Hyperion-Chuck/actions/workflows/ci.yml) [![](https://jitpack.io/v/Commit451/Hyperion-Chuck.svg)](https://jitpack.io/#Commit451/Hyperion-Chuck)
 
 ## Usage
 First, follow the README to set up [Chuck](https://github.com/jgilfelt/chuck). Then, follow the README to set up [Hyperion](https://github.com/willowtreeapps/Hyperion-Android). Then, all you need to do is simply add the dependency:
