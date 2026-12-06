@@ -49,6 +49,7 @@ java {
 
 dependencies {
     api(libs.androidxAnnotation)
+    compileOnly(libs.kotlinStdlib)
     api(libs.hyperionPlugin)
     compileOnly(libs.autoServiceAnnotations)
     annotationProcessor(libs.autoServiceProcessor)
