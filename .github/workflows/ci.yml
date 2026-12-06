@@ -21,18 +21,32 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - name: Set up Java for Android SDK tools
-        uses: actions/setup-java@v6.3.0
-        with:
-          distribution: temurin
-          java-version: '21'
-      - uses: android-actions/setup-android@v4.0.4
-        with:
-          packages: 'platform-tools platforms;android-31 build-tools;29.0.2'
-      - name: Set up Java for the existing Gradle wrapper
+      - uses: gradle/actions/wrapper-validation@v6.4.1
+      - name: Set up the existing compiler JDK
+        id: compiler-java
         uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: '8'
-      - name: Build and test
-        run: bash ./gradlew --no-daemon --stacktrace build
+      - name: Set up Java for Gradle and Android SDK tools
+        id: gradle-java
+        uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: android-actions/setup-android@v4.0.4
+        with:
+          accept-android-sdk-licenses: true
+          # AGP resolves the catalog's compile SDK (including its minor API level).
+          packages: 'platform-tools'
+      - name: Build, test, lint both variants, and package release
+        run: >-
+          bash ./gradlew --no-daemon --stacktrace --warning-mode all
+          "-Dorg.gradle.java.installations.paths=${{ steps.compiler-java.outputs.path }},${{ steps.gradle-java.outputs.path }}"
+          clean build :app:bundleRelease :app:lintRelease :hyperion-chuck:lintRelease
+      - name: Verify local Maven publication
+        run: >-
+          bash ./gradlew --no-daemon --stacktrace --warning-mode all
+          "-Dorg.gradle.java.installations.paths=${{ steps.compiler-java.outputs.path }},${{ steps.gradle-java.outputs.path }}"
+          "-Dmaven.repo.local=$RUNNER_TEMP/hyperion-chuck-maven"
+          -Pversion=ci :hyperion-chuck:publishToMavenLocal
