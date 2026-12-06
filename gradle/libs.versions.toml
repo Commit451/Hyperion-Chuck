@@ -16,7 +16,7 @@ autoService = "1.1.1"
 
 [libraries]
 kotlinStdlib = { module = "org.jetbrains.kotlin:kotlin-stdlib", version.ref = "kotlin" }
-androidxAnnotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
+androidxAnnotation = { module = "androidx.annotation:annotation-jvm", version.ref = "annotation" }
 androidxAppcompat = { module = "androidx.appcompat:appcompat", version.ref = "appcompat" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
 hyperionPlugin = { module = "com.willowtreeapps.hyperion:hyperion-plugin", version.ref = "hyperion" }
