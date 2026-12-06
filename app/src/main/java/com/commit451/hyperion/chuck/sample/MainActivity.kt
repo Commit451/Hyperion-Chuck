@@ -1,10 +1,10 @@
 package com.commit451.hyperion.chuck.sample
 
 import android.os.Bundle
+import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import com.readystatesoftware.chuck.ChuckInterceptor
 import com.willowtreeapps.hyperion.core.Hyperion
-import kotlinx.android.synthetic.main.activity_main.*
 import okhttp3.*
 import java.io.IOException
 
@@ -18,7 +18,7 @@ class MainActivity : AppCompatActivity() {
                 .addInterceptor(ChuckInterceptor(applicationContext).showNotification(false))
                 .build()
 
-        buttonCreateTraffic.setOnClickListener {
+        findViewById<Button>(R.id.buttonCreateTraffic).setOnClickListener {
             val request = Request.Builder()
                     .url("https://jsonplaceholder.typicode.com/posts/1")
                     .build()
@@ -33,7 +33,7 @@ class MainActivity : AppCompatActivity() {
             })
         }
 
-        buttonOpenHyperion.setOnClickListener {
+        findViewById<Button>(R.id.buttonOpenHyperion).setOnClickListener {
             Hyperion.open()
         }
     }
